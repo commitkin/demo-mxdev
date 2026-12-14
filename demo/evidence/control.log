@@ -1,0 +1,47 @@
+Separate local control. Only src/mxdev/processing.py changed to mxstack/mxdev 2a6a96abd2e628cf710f847273a107f7ad1e3c2a.
+Reused the offline candidate build. Its SHA-256 matches both hosted candidate attempts.
+Comparison inputs for reference
+Commitkin production App 2043789, check 151632789753
+https://github.com/commitkin/demo-packaging/pull/1/checks?check_run_id=151632789753
+Execution 01a27479-908e-754a-896e-f64a1c57e9f6, consumer Actions run 49283712125
+Base 819431ac4b6e5b7f9a78fa138bde8619eba2e4f2 (pypa/packaging 0bfc3cea4f9fe1b1b0c80ce06f02bd2433500c81)
+Head 3de380a3a1c312d260338d893394b2521d1ba64d (pypa/packaging 189a76d54d64899adbca907c2a3efa5b6befdb28)
+Test merge 3611344993ae97f691ff1da6d7ce6ad5504dc9e3 (same tree as head)
+Consumer commitkin/demo-mxdev b3260d02e6190cab232492f190a786636c62aaf2 (mxstack/mxdev 6af98540f59e6e1fb5bf9369ab15fdae7c1a891a)
+ghcr.io/astral-sh/uv@sha256:e1869b1ddae289d6aa3c76649d0b663c11cb3215371146bf7dce95c821935fea
+python -m pytest -s -o pythonpath=src tests/test_processing.py::test_resolve_dependencies_source_package_commented 'tests/test_processing.py::test_process_line_source_constraint_with_trailing_newline[\n]'
+
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /opt/commitkin/wheels/flit_core-4.2.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 1))
+Processing /opt/commitkin/wheels/iniconfig-2.3.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 2))
+Processing /opt/commitkin/wheels/packaging-26.2-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 3))
+Processing /opt/commitkin/wheels/pluggy-1.7.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 4))
+Processing /opt/commitkin/wheels/pygments-2.21.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 5))
+Processing /opt/commitkin/wheels/pytest-9.1.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 6))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, flit_core, pytest
+
+Successfully installed flit_core-4.2.0 iniconfig-2.3.1 packaging-26.2 pluggy-1.7.0 pygments-2.21.0 pytest-9.1.1
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /tmp/tmp9oxn04r_/packaging-26.3.dev0-py3-none-any.whl
+Installing collected packages: packaging
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.2
+    Uninstalling packaging-26.2:
+      Successfully uninstalled packaging-26.2
+Successfully installed packaging-26.3.dev0
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "0bb441308bf8f01772fb5a0a918fa368b5c77c7c58c4557b9b4cbd7938729e9c", "artifact": "0bb441308bf8f01772fb5a0a918fa368b5c77c7c58c4557b9b4cbd7938729e9c", "dependencies": "bdd6b74df9e7a239e5490027a910beba6435095f5fecf2b92ef31c582de84411"}
+COMMITKIN_TEST_START
+3.14.2 (main, Feb  3 2026, 03:09:04) [GCC 12.2.0] Linux x86_64
+[('Pygments', '2.21.0'), ('flit_core', '4.2.0'), ('iniconfig', '2.3.1'), ('packaging', '26.3.dev0'), ('pip', '25.3'), ('pluggy', '1.7.0'), ('pytest', '9.1.1')]
+wheel 0bb441308bf8f01772fb5a0a918fa368b5c77c7c58c4557b9b4cbd7938729e9c
+packaging 26.3.dev0 /tmp/commitkin-venv/lib/python3.14/site-packages/packaging/__init__.py
+packaging/__init__.py bf01887ad0f4a9fa9e3b9cd4601dc40a7b2970b5c808cde59e64c4aa1e797c91
+packaging/requirements.py c3e8fd347d4c92e4083445fd95441fcb02d2def922c96d1b2147728c394168aa
+packaging/_tokenizer.py cc25e57c0d564c89e15073471d6e1c264299ca946fb17c0e1e4af54ef7713ee6
+src/mxdev/processing.py 9cc995f8cab41becdeb6bae7e6daed5bbbd48b854c12ded4b1064264c786595e
+tests/test_processing.py 6320cc0e07416100b87df526c32b1dff96665f7c5d73f7dd444eefc53650e399
+requirements.txt 4c99cfb29f64c98a0f83c4078f10aeb0a6248d65b820153c4cc43c36b9abef5b
+..
+2 passed in 0.06s
+COMMITKIN_RESULTS {"passed": 2, "failures": []}

@@ -1,0 +1,126 @@
+Separate local check with the PyPI packaging 26.3 wheel, same two selected cases.
+
+Before fix
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /opt/commitkin/wheels/flit_core-4.2.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 1))
+Processing /opt/commitkin/wheels/iniconfig-2.3.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 2))
+Processing /opt/commitkin/wheels/packaging-26.2-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 3))
+Processing /opt/commitkin/wheels/pluggy-1.7.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 4))
+Processing /opt/commitkin/wheels/pygments-2.21.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 5))
+Processing /opt/commitkin/wheels/pytest-9.1.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 6))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, flit_core, pytest
+
+Successfully installed flit_core-4.2.0 iniconfig-2.3.1 packaging-26.2 pluggy-1.7.0 pygments-2.21.0 pytest-9.1.1
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /tmp/tmp6f3dyapd/packaging-26.3-py3-none-any.whl
+Installing collected packages: packaging
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.2
+    Uninstalling packaging-26.2:
+      Successfully uninstalled packaging-26.2
+Successfully installed packaging-26.3
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", "artifact": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", "dependencies": "bdd6b74df9e7a239e5490027a910beba6435095f5fecf2b92ef31c582de84411"}
+COMMITKIN_TEST_START
+3.14.2 (main, Feb  3 2026, 03:09:04) [GCC 12.2.0] Linux x86_64
+[('Pygments', '2.21.0'), ('flit_core', '4.2.0'), ('iniconfig', '2.3.1'), ('packaging', '26.3'), ('pip', '25.3'), ('pluggy', '1.7.0'), ('pytest', '9.1.1')]
+wheel d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+packaging 26.3 /tmp/commitkin-venv/lib/python3.14/site-packages/packaging/__init__.py
+packaging/__init__.py 6e758cdd0028b2cad74c739b9adc9c9f06f054932306280b878bfe59d39219b5
+packaging/requirements.py 459476eb2107fe30e6b1310051a5bdb44c7d3b7f78e0e87bada268282cba62f5
+packaging/_tokenizer.py cc25e57c0d564c89e15073471d6e1c264299ca946fb17c0e1e4af54ef7713ee6
+src/mxdev/processing.py 33ff8791a3d5807568a08314c2017b799fcdcee4117404b7fe7ea117c2402f0c
+tests/test_processing.py 6320cc0e07416100b87df526c32b1dff96665f7c5d73f7dd444eefc53650e399
+requirements.txt 4c99cfb29f64c98a0f83c4078f10aeb0a6248d65b820153c4cc43c36b9abef5b
+FF
+=================================== FAILURES ===================================
+______________ test_resolve_dependencies_source_package_commented ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_resolve_dependencies_sour0')
+
+    def test_resolve_dependencies_source_package_commented(tmp_path):
+        """Regression test for #100 through the real file-reading path."""
+        from mxdev.processing import resolve_dependencies
+
+        req_file = tmp_path / "requirements.txt"
+        req_file.write_text("my.package==1.0.0\nrequests>=2.28.0\n")
+
+        old_cwd = os.getcwd()
+        os.chdir(tmp_path)
+        try:
+            requirements, constraints = resolve_dependencies(
+                "requirements.txt",
+                package_keys=["my.package"],
+                override_keys=[],
+                ignore_keys=[],
+                variety="r",
+            )
+>           assert "# my.package==1.0.0 -> mxdev disabled (source)\n" in requirements
+E           AssertionError: assert '# my.package==1.0.0 -> mxdev disabled (source)\n' in ['###############################################################################\n', '# begin requirements from: requirements.txt\n\n', 'my.package==1.0.0\n', 'requests>=2.28.0\n', '\n', '# end requirements from: requirements.txt\n', ...]
+
+tests/test_processing.py:165: AssertionError
+________ test_process_line_source_constraint_with_trailing_newline[\n] _________
+
+eol = '\n'
+
+    @pytest.mark.parametrize("eol", ["\n", "\r\n"])
+    def test_process_line_source_constraint_with_trailing_newline(eol):
+        """Regression test for #100: constraints variety must also strip before parsing."""
+        from mxdev.processing import process_line
+
+        requirements, constraints = process_line(
+            f"my.package==1.0.0{eol}",
+            package_keys=["my.package"],
+            override_keys=[],
+            ignore_keys=[],
+            variety="c",
+        )
+        assert requirements == []
+>       assert constraints == ["# my.package==1.0.0 -> mxdev disabled (source)\n"]
+E       AssertionError: assert ['my.package==1.0.0\n'] == ['# my.packag...d (source)\n']
+E
+E         At index 0 diff: 'my.package==1.0.0\n' != '# my.package==1.0.0 -> mxdev disabled (source)\n'
+E         Use -v to get more diff
+
+tests/test_processing.py:145: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_processing.py::test_resolve_dependencies_source_package_commented
+FAILED tests/test_processing.py::test_process_line_source_constraint_with_trailing_newline[\n]
+2 failed in 0.10s
+COMMITKIN_RESULTS {"passed": 0, "failures": ["tests/test_processing.py::test_resolve_dependencies_source_package_commented call AssertionError: assert '# my.package==1.0.0 -> mxdev disabled (source)\\n' in ['###############################################################################\\n', '# begin requirements from: requirements.txt\\n\\n', 'my.package==1.0.0\\n', 'requests>=2.28.0\\n', '\\n', '# end requirements from: requirements.txt\\n', ...]", "tests/test_processing.py::test_process_line_source_constraint_with_trailing_newline[\\n] call AssertionError: assert ['my.package==1.0.0\\n'] == ['# my.packag...d (source)\\n']\n  \n  At index 0 diff: 'my.package==1.0.0\\n' != '# my.package==1.0.0 -> mxdev disabled (source)\\n'\n  Use -v to get more diff"]}
+
+With mxdev fix
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /opt/commitkin/wheels/flit_core-4.2.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 1))
+Processing /opt/commitkin/wheels/iniconfig-2.3.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 2))
+Processing /opt/commitkin/wheels/packaging-26.2-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 3))
+Processing /opt/commitkin/wheels/pluggy-1.7.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 4))
+Processing /opt/commitkin/wheels/pygments-2.21.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 5))
+Processing /opt/commitkin/wheels/pytest-9.1.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 6))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, flit_core, pytest
+
+Successfully installed flit_core-4.2.0 iniconfig-2.3.1 packaging-26.2 pluggy-1.7.0 pygments-2.21.0 pytest-9.1.1
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /tmp/tmpn4c10m26/packaging-26.3-py3-none-any.whl
+Installing collected packages: packaging
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.2
+    Uninstalling packaging-26.2:
+      Successfully uninstalled packaging-26.2
+Successfully installed packaging-26.3
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", "artifact": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", "dependencies": "bdd6b74df9e7a239e5490027a910beba6435095f5fecf2b92ef31c582de84411"}
+COMMITKIN_TEST_START
+3.14.2 (main, Feb  3 2026, 03:09:04) [GCC 12.2.0] Linux x86_64
+[('Pygments', '2.21.0'), ('flit_core', '4.2.0'), ('iniconfig', '2.3.1'), ('packaging', '26.3'), ('pip', '25.3'), ('pluggy', '1.7.0'), ('pytest', '9.1.1')]
+wheel d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+packaging 26.3 /tmp/commitkin-venv/lib/python3.14/site-packages/packaging/__init__.py
+packaging/__init__.py 6e758cdd0028b2cad74c739b9adc9c9f06f054932306280b878bfe59d39219b5
+packaging/requirements.py 459476eb2107fe30e6b1310051a5bdb44c7d3b7f78e0e87bada268282cba62f5
+packaging/_tokenizer.py cc25e57c0d564c89e15073471d6e1c264299ca946fb17c0e1e4af54ef7713ee6
+src/mxdev/processing.py 9cc995f8cab41becdeb6bae7e6daed5bbbd48b854c12ded4b1064264c786595e
+tests/test_processing.py 6320cc0e07416100b87df526c32b1dff96665f7c5d73f7dd444eefc53650e399
+requirements.txt 4c99cfb29f64c98a0f83c4078f10aeb0a6248d65b820153c4cc43c36b9abef5b
+..
+2 passed in 0.06s
+COMMITKIN_RESULTS {"passed": 2, "failures": []}
